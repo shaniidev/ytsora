@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  ytsora:
+    build: .
+    container_name: ytsora
+    volumes:
+      # Mount data directory for outputs
+      - ./data:/app/data
+      # Mount .env file for API key (optional, can also use environment variable)
+      - ./.env:/app/.env:ro
+    environment:
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY}
+    working_dir: /app
+    entrypoint: ["ytsora"]
+

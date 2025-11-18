@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytsora"
+version = "1.0.0"
+description = "YouTube Data Scraper - Fetch video metadata using search queries"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "shaniidev", url = "https://github.com/shaniidev"}
+]
+keywords = ["youtube", "scraper", "api", "metadata", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+dependencies = [
+    "google-api-python-client>=2.150.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+ytsora = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/shaniidev"
+Repository = "https://github.com/shaniidev/ytsora"
+Issues = "https://github.com/shaniidev/ytsora/issues"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.md"]
+
